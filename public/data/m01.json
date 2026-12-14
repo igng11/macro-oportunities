@@ -1,0 +1,31 @@
+{
+  "id": "M01",
+  "title": "Continuación del EUR/USD después del FOMC",
+  "status": "descartado_en_desarrollo",
+  "updated": "2026-12-14",
+  "sample": {
+    "availableMeetings": 95,
+    "developmentMeetings": 66,
+    "validOperations": 63,
+    "reservedMeetings": 29,
+    "developmentPeriod": "2011–2023"
+  },
+  "horizons": [
+    { "sessions": 1, "meanBp": -1.57, "medianBp": 5.12, "winRate": 53.97, "ciLow": -15.34, "ciHigh": 12.24, "withoutBest": -4.19, "alwaysLong": -3.92, "alwaysShort": 3.92, "eventMomentum": -3.49 },
+    { "sessions": 3, "meanBp": -15.72, "medianBp": -14.46, "winRate": 47.62, "ciLow": -40.01, "ciHigh": 8.17, "withoutBest": -20.33, "alwaysLong": -14.11, "alwaysShort": 14.11, "eventMomentum": -7.68 },
+    { "sessions": 5, "meanBp": -26.76, "medianBp": -31.79, "winRate": 44.44, "ciLow": -56.41, "ciHigh": 2.69, "withoutBest": -31.71, "alwaysLong": -20.47, "alwaysShort": 20.47, "eventMomentum": -21.76 },
+    { "sessions": 10, "meanBp": -32.77, "medianBp": -33.03, "winRate": 46.03, "ciLow": -72.74, "ciHigh": 6.18, "withoutBest": -37.97, "alwaysLong": -36.74, "alwaysShort": 36.74, "eventMomentum": -32.80 },
+    { "sessions": 20, "meanBp": -57.59, "medianBp": -47.72, "winRate": 38.10, "ciLow": -109.08, "ciHigh": -7.71, "withoutBest": -64.90, "alwaysLong": -33.68, "alwaysShort": 33.68, "eventMomentum": -47.45 }
+  ],
+  "limitations": [
+    "La entrada usa la cotización de mediodía de Nueva York y no un precio ejecutable de las 10:00.",
+    "La señal usa el cambio del rendimiento a dos años como aproximación y no el factor de trayectoria del estudio original.",
+    "Los resultados son brutos y excluyen spread, financiación, comisiones y deslizamiento.",
+    "La muestra reservada permanece cerrada porque la regla no superó la etapa de desarrollo."
+  ],
+  "sources": [
+    { "label": "USMPD · Fed de San Francisco", "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/" },
+    { "label": "DEXUSEU · FRED", "url": "https://fred.stlouisfed.org/series/DEXUSEU" },
+    { "label": "Protocolo y código", "url": "https://github.com/igng11/macro-oportunities/blob/main/M01.md" }
+  ]
+}
