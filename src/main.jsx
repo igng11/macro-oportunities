@@ -36,9 +36,9 @@ const instruments = [
 ];
 
 const roadmap = [
-  { id: 'M01-C', title: 'Trayectoria esperada de tasas', detail: 'Reproducir mejor el factor monetario del estudio y verificar su disponibilidad real antes de entrar.', state: 'Siguiente' },
+  { id: 'M01-C-P', title: 'Seguimiento prospectivo', detail: 'Registrar futuras reuniones sin modificar M01-C y resolver una fuente disponible al terminar cada evento.', state: 'Siguiente' },
+  { id: 'M01-C', title: 'Trayectoria esperada de tasas', detail: 'La reserva dio +26,51 pb a cinco sesiones, pero su intervalo cruzó cero por 1,28 pb.', state: 'Candidata' },
   { id: 'M04', title: 'Oro, tasas reales y dólar', detail: 'Dos variantes evaluadas. Ninguna mostró ventaja en desarrollo y la reserva quedó cerrada.', state: 'Analizado' },
-  { id: 'M01-B', title: 'Reversión posterior al FOMC', detail: 'Registrar la hipótesis inversa antes de medirla y mantenerla separada del fallo de M01.', state: 'Por diseñar' },
   { id: 'M05', title: 'Divergencia monetaria', detail: 'Comparar cambios relativos de política y expectativas entre economías.', state: 'Pendiente' }
 ];
 
@@ -72,7 +72,7 @@ function EmptyForecasts() {
   </section>;
 }
 
-function Overview({ data, m04, setPage }) {
+function Overview({ data, m01c, m04, setPage }) {
   return <>
     <header className="page-heading">
       <div><span className="eyebrow">LABORATORIO MACRO CUANTITATIVO</span><h1>El sistema todavía está aprendiendo<span>.</span></h1></div>
@@ -82,7 +82,7 @@ function Overview({ data, m04, setPage }) {
     <div className="metrics-grid">
       <Metric label="MODELOS VALIDADOS" value="0" note="Ninguna señal operable" tone="warning" />
       <Metric label="INSTRUMENTOS" value="6" note="Universo inicial acotado" />
-      <Metric label="BACKTESTS" value="3" note="M01, M04-A y M04-B" tone="negative" />
+      <Metric label="BACKTESTS" value="4" note="Una candidata inconclusa" tone="warning" />
       <Metric label="DATOS" value="USD 0" note="Fuentes oficiales gratuitas" tone="positive" />
     </div>
 
@@ -101,14 +101,14 @@ function Overview({ data, m04, setPage }) {
       </article>)}
     </div>
 
-    <section className="finding-card">
-      <div className="finding-icon"><TrendingDown size={25} /></div>
+    <section className="finding-card finding-candidate">
+      <div className="finding-icon"><Target size={25} /></div>
       <div className="finding-main">
-        <div className="finding-title"><StatusPill tone="negative">M01 descartado</StatusPill><span>EUR/USD · FOMC</span></div>
-        <h2>La continuación posterior a la Fed perdió en desarrollo</h2>
-        <p>La regla simplificada produjo <strong>{fmt(data.horizons.find(x => x.sessions === 5).meanBp)} pb</strong> brutos a cinco sesiones. Abrir la reserva de 29 reuniones no aportaría valor a esta versión de la regla.</p>
+        <div className="finding-title"><StatusPill tone="warning">M01-C inconcluso</StatusPill><span>EUR/USD · TRAYECTORIA DE TASAS</span></div>
+        <h2>La primera reserva real quedó positiva</h2>
+        <p>Las 28 operaciones completas dieron <strong>{fmt(m01c.validation.meanBp)} pb</strong> a cinco sesiones. El intervalo fue {fmt(m01c.validation.ciLow)} a {fmt(m01c.validation.ciHigh)} pb y no superó el criterio previo.</p>
       </div>
-      <button type="button" className="text-button" onClick={() => setPage('backtest')}>Ver backtest <ChevronRight size={16} /></button>
+      <button type="button" className="text-button" onClick={() => setPage('backtest')}>Ver validación <ChevronRight size={16} /></button>
     </section>
     <section className="finding-card finding-gold">
       <div className="finding-icon"><Beaker size={25} /></div>
@@ -144,6 +144,7 @@ function RangeChart({ rows }) {
 }
 
 const experiments = [
+  ['M01-C', 'M01-C', 'EUR/USD · path factor'],
   ['M01', 'M01', 'EUR/USD · FOMC'],
   ['M04-A', 'M04-A', 'Oro · tasas reales'],
   ['M04-B', 'M04-B', 'Oro · tasas + dólar']
@@ -153,6 +154,58 @@ function ExperimentTabs({ active, onSelect }) {
   return <div className="experiment-switcher" aria-label="Seleccionar experimento">
     {experiments.map(([id, code, label]) => <button type="button" className={active === id ? 'active' : ''} onClick={() => onSelect(id)} key={id}><strong>{code}</strong><span>{label}</span></button>)}
   </div>;
+}
+
+function M01CBacktest({ data, onSelect }) {
+  return <>
+    <ExperimentTabs active="M01-C" onSelect={onSelect} />
+    <header className="page-heading compact-heading">
+      <div><span className="eyebrow">M01-C · VALIDACIÓN TEMPORAL</span><h1>Trayectoria esperada de tasas<span>.</span></h1><p>EUR/USD · reuniones programadas de la Fed · cinco sesiones</p></div>
+      <StatusPill tone="warning"><CircleAlert size={14} /> Validación inconclusa</StatusPill>
+    </header>
+    <section className="verdict verdict-candidate">
+      <Target size={22} />
+      <div><strong>La reserva fue positiva, pero no superó el criterio previo.</strong><p>La media fue +26,51 pb y el límite inferior del intervalo quedó en −1,28 pb. La señal merece seguimiento prospectivo, aunque todavía no es operable.</p></div>
+    </section>
+    <div className="backtest-layout">
+      <section className="panel">
+        <div className="panel-head"><div><span className="eyebrow">DESARROLLO</span><h2>Comportamiento por horizonte</h2></div><small>Bruto · puntos básicos</small></div>
+        <RangeChart rows={data.development} />
+        <p className="chart-note">El horizonte de cinco sesiones fue registrado como principal antes de abrir la reserva.</p>
+      </section>
+      <section className="panel sample-panel">
+        <span className="eyebrow">MUESTRA</span>
+        <dl>
+          <div><dt>Reuniones completas</dt><dd>{data.sample.events}</dd></div>
+          <div><dt>Desarrollo</dt><dd>{data.sample.developmentEvents}</dd></div>
+          <div><dt>Reserva original</dt><dd>{data.sample.reservedEvents}</dd></div>
+          <div><dt>Reserva completada</dt><dd>{data.sample.completedReservedEvents}</dd></div>
+          <div><dt>Inicio de reserva</dt><dd>{data.sample.reserveStart}</dd></div>
+        </dl>
+        <div className="reserve-note reserve-opened"><CheckCircle2 size={17} /><span>Abierta una vez tras el protocolo.</span></div>
+      </section>
+    </div>
+    <section className="panel detail-panel validation-panel">
+      <div className="panel-head"><div><span className="eyebrow">RESULTADO PRINCIPAL</span><h2>Reserva · cinco sesiones</h2></div><StatusPill tone="warning">No pasó por 1,28 pb</StatusPill></div>
+      <div className="detail-grid">
+        <div><span>Media bruta</span><strong className="candidate-number">{fmt(data.validation.meanBp)} pb</strong></div>
+        <div><span>Mediana</span><strong>{fmt(data.validation.medianBp)} pb</strong></div>
+        <div><span>Operaciones positivas</span><strong>{data.validation.winRate.toLocaleString('es-AR', { maximumFractionDigits: 1 })}%</strong></div>
+        <div><span>IC 95 %</span><strong>{fmt(data.validation.ciLow)} a {fmt(data.validation.ciHigh)}</strong></div>
+        <div><span>Sin la mejor operación</span><strong>{fmt(data.validation.withoutBest)} pb</strong></div>
+      </div>
+      <div className="benchmark-grid benchmark-three">
+        <div><span>Desarrollo</span><strong>{fmt(data.development.find(item => item.sessions === 5).meanBp)} pb</strong></div>
+        <div><span>Reserva</span><strong>{fmt(data.validation.meanBp)} pb</strong></div>
+        <div><span>Muestra completa descriptiva</span><strong>{fmt(data.combinedDescriptive.meanBp)} pb</strong></div>
+      </div>
+      <p className="experiment-warning"><ShieldCheck size={16} /> El protocolo quedó registrado en GitHub antes de consultar la reserva. El resultado combinado es descriptivo y no reemplaza el criterio de validación.</p>
+    </section>
+    <section className="two-column">
+      <div className="panel"><div className="panel-head"><div><span className="eyebrow">LÍMITES</span><h2>Por qué aún no genera operaciones</h2></div></div><ul className="limit-list">{data.limitations.map(item => <li key={item}><CircleAlert size={15} />{item}</li>)}</ul></div>
+      <div className="panel"><div className="panel-head"><div><span className="eyebrow">AUDITORÍA</span><h2>Protocolo, datos y resultado</h2></div></div><div className="source-list">{data.sources.map(source => <a href={source.url} target="_blank" rel="noreferrer" key={source.url}><Database size={16} /><span>{source.label}</span><ExternalLink size={14} /></a>)}</div></div>
+    </section>
+  </>;
 }
 
 function M04Backtest({ data, activeId, onSelect }) {
@@ -210,10 +263,11 @@ function M04Backtest({ data, activeId, onSelect }) {
   </>;
 }
 
-function Backtest({ data, m04 }) {
-  const [experiment, setExperiment] = useState('M01');
+function Backtest({ data, m01c, m04 }) {
+  const [experiment, setExperiment] = useState('M01-C');
   const [selected, setSelected] = useState(5);
   const row = useMemo(() => data.horizons.find(item => item.sessions === selected), [data, selected]);
+  if (experiment === 'M01-C') return <M01CBacktest data={m01c} onSelect={setExperiment} />;
   if (experiment !== 'M01') return <M04Backtest data={m04} activeId={experiment} onSelect={setExperiment} />;
   return <>
     <ExperimentTabs active={experiment} onSelect={setExperiment} />
@@ -273,8 +327,8 @@ function Backtest({ data, m04 }) {
 function Research() {
   return <>
     <header className="page-heading compact-heading"><div><span className="eyebrow">INVESTIGACIÓN</span><h1>Próximas hipótesis<span>.</span></h1><p>Cada estudio debe poder fallar antes de convertirse en una señal.</p></div></header>
-    <section className="research-intro"><FlaskConical size={28} /><div><h2>El próximo foco será la trayectoria esperada de tasas</h2><p>M01-C intentará reproducir con mayor fidelidad la sorpresa monetaria de la Fed y medir lo que queda disponible entre una y cinco sesiones.</p></div><StatusPill tone="next">Siguiente</StatusPill></section>
-    <div className="roadmap-list">{roadmap.map((item, index) => <article key={item.id}><span className="roadmap-index">{String(index + 1).padStart(2, '0')}</span><div><div className="roadmap-title"><strong>{item.id}</strong><h2>{item.title}</h2></div><p>{item.detail}</p></div><StatusPill tone={item.state === 'Siguiente' ? 'next' : item.state === 'Analizado' ? 'tested' : 'pending'}>{item.state}</StatusPill></article>)}</div>
+    <section className="research-intro"><FlaskConical size={28} /><div><h2>El próximo foco será seguir M01-C en tiempo real</h2><p>La reserva fue favorable pero inconclusa. Ahora importa registrar nuevas reuniones sin cambiar la regla y resolver cómo calcular el factor al finalizar cada evento.</p></div><StatusPill tone="next">Siguiente</StatusPill></section>
+    <div className="roadmap-list">{roadmap.map((item, index) => <article key={item.id}><span className="roadmap-index">{String(index + 1).padStart(2, '0')}</span><div><div className="roadmap-title"><strong>{item.id}</strong><h2>{item.title}</h2></div><p>{item.detail}</p></div><StatusPill tone={item.state === 'Siguiente' ? 'next' : item.state === 'Candidata' ? 'warning' : item.state === 'Analizado' ? 'tested' : 'pending'}>{item.state}</StatusPill></article>)}</div>
     <section className="principles">
       <span className="eyebrow">REGLAS DEL LABORATORIO</span>
       <div className="principle-grid">
@@ -293,10 +347,10 @@ function App() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    Promise.all(['/data/m01.json', '/data/m04.json'].map(path => fetch(path).then(response => {
+    Promise.all(['/data/m01.json', '/data/m01c.json', '/data/m04.json'].map(path => fetch(path).then(response => {
       if (!response.ok) throw new Error(`No se pudo cargar ${path}`);
       return response.json();
-    }))).then(([m01, m04]) => setData({ m01, m04 })).catch(() => setError(true));
+    }))).then(([m01, m01c, m04]) => setData({ m01, m01c, m04 })).catch(() => setError(true));
   }, []);
 
   const nav = [
@@ -308,7 +362,7 @@ function App() {
   return <div className="app-shell">
     <aside className="sidebar">
       <div className="brand"><div className="brand-mark"><LineChart size={21} /></div><div><strong>Macro</strong><span>Opportunities</span></div></div>
-      <nav>{nav.map(([id, Icon, label]) => <button type="button" className={page === id ? 'active' : ''} onClick={() => setPage(id)} key={id}><Icon size={17} /><span>{label}</span>{id === 'backtest' && <b>3</b>}</button>)}</nav>
+      <nav>{nav.map(([id, Icon, label]) => <button type="button" className={page === id ? 'active' : ''} onClick={() => setPage(id)} key={id}><Icon size={17} /><span>{label}</span>{id === 'backtest' && <b>4</b>}</button>)}</nav>
       <div className="sidebar-note"><Sparkles size={16} /><div><strong>Etapa 1</strong><span>Descubrimiento y validación</span></div></div>
       <a className="repo-link" href="https://github.com/igng11/macro-oportunities" target="_blank" rel="noreferrer">Repositorio <ExternalLink size={13} /></a>
     </aside>
@@ -317,8 +371,8 @@ function App() {
       <main>
         {error && <div className="load-error"><CircleAlert size={18} />No se pudieron cargar los informes.</div>}
         {!data && !error && <div className="loading"><span /> Cargando investigación…</div>}
-        {data && page === 'overview' && <Overview data={data.m01} m04={data.m04} setPage={setPage} />}
-        {data && page === 'backtest' && <Backtest data={data.m01} m04={data.m04} />}
+        {data && page === 'overview' && <Overview data={data.m01} m01c={data.m01c} m04={data.m04} setPage={setPage} />}
+        {data && page === 'backtest' && <Backtest data={data.m01} m01c={data.m01c} m04={data.m04} />}
         {data && page === 'research' && <Research />}
       </main>
       <footer><span>Macro Opportunities · Investigación experimental</span><span>No constituye asesoramiento financiero</span></footer>

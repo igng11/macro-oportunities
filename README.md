@@ -35,6 +35,7 @@ Verificar si se puede reconstruir la señal con información disponible antes de
 
 ## Resultados actuales
 
+- **M01-C** — la reserva temporal obtuvo +26,51 pb brutos a cinco sesiones, con un intervalo de −1,28 a +54,85 pb. No superó el criterio previo y queda como candidata inconclusa. Ver [protocolo](M01C_PROTOCOL.md) y [resultado](M01C_RESULT.md).
 - **M01** — la continuación simplificada del EUR/USD después del FOMC fue negativa en desarrollo. Ver [M01.md](M01.md).
 - **M04-A y M04-B** — las reglas semanales de oro basadas en tasas reales y dólar no mostraron ventaja. La reserva desde marzo de 2022 permanece cerrada. Ver [M04.md](M04.md).
 
@@ -49,5 +50,6 @@ La compilación de producción usa `npm run build` y publica `dist`. Netlify lee
 
 ## Próximas investigaciones
 
-- **M01-C** — reproducir con mayor fidelidad la sorpresa sobre la trayectoria esperada de tasas de la Fed.
+- **M01-C prospectivo** — registrar futuras reuniones sin modificar la regla y resolver una fuente disponible al terminar cada evento.
+- **M05** — estudiar divergencias monetarias entre economías.
 - **Curso y bibliografía** — extraer una regla por ficha con fuente, información disponible al decidir, entrada, invalidación y salida. Mantener audios, libros y transcripciones fuera del repositorio.

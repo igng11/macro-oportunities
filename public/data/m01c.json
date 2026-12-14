@@ -1,0 +1,53 @@
+{
+  "id": "M01-C",
+  "title": "Trayectoria esperada de tasas y EUR/USD",
+  "status": "validacion_inconclusa",
+  "updated": "2026-12-14",
+  "primaryHorizon": 5,
+  "sample": {
+    "events": 95,
+    "developmentEvents": 66,
+    "reservedEvents": 29,
+    "completedReservedEvents": 28,
+    "reserveStart": "2023-06-14"
+  },
+  "development": [
+    { "sessions": 1, "n": 66, "meanBp": 1.84, "medianBp": 0.89, "winRate": 50.00, "ciLow": -12.51, "ciHigh": 16.49, "withoutBest": -0.61 },
+    { "sessions": 3, "n": 66, "meanBp": 12.90, "medianBp": 16.50, "winRate": 56.06, "ciLow": -10.75, "ciHigh": 37.05, "withoutBest": 7.89 },
+    { "sessions": 5, "n": 66, "meanBp": 21.40, "medianBp": 16.96, "winRate": 57.58, "ciLow": -7.24, "ciHigh": 50.98, "withoutBest": 15.16 },
+    { "sessions": 10, "n": 66, "meanBp": 23.36, "medianBp": 0.46, "winRate": 50.00, "ciLow": -14.91, "ciHigh": 63.84, "withoutBest": 14.42 },
+    { "sessions": 20, "n": 66, "meanBp": 26.54, "medianBp": 22.52, "winRate": 54.55, "ciLow": -20.86, "ciHigh": 75.67, "withoutBest": 15.36 }
+  ],
+  "validation": {
+    "n": 28,
+    "meanBp": 26.51,
+    "medianBp": 37.63,
+    "winRate": 57.14,
+    "ciLow": -1.28,
+    "ciHigh": 54.85,
+    "withoutBest": 20.68,
+    "passed": false
+  },
+  "combinedDescriptive": {
+    "n": 94,
+    "meanBp": 22.92,
+    "medianBp": 26.34,
+    "winRate": 57.45,
+    "ciLow": 1.05,
+    "ciHigh": 45.27,
+    "withoutBest": 18.57
+  },
+  "limitations": [
+    "La validación fue positiva, pero no cumplió el criterio previo porque el límite inferior del intervalo fue −1,28 pb.",
+    "USMPD utiliza datos intradía de LSEG. La investigación histórica no resuelve todavía una fuente gratuita disponible al operar.",
+    "H.10 aporta una cotización indicativa del mediodía y no precios bid/ask ejecutables.",
+    "Los resultados son brutos y excluyen spread, financiación, comisiones y deslizamiento.",
+    "La última reunión reservada aún no tenía cinco observaciones posteriores y quedó fuera del resultado."
+  ],
+  "sources": [
+    { "label": "Protocolo previo a validación · commit 040ad20", "url": "https://github.com/igng11/macro-oportunities/commit/040ad20126943dd9cf46542a043f173216a82faa" },
+    { "label": "USMPD · Fed de San Francisco", "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/" },
+    { "label": "EUR/USD H.10 · FRED", "url": "https://fred.stlouisfed.org/series/DEXUSEU" },
+    { "label": "Resultado completo", "url": "https://github.com/igng11/macro-oportunities/blob/main/M01C_RESULT.md" }
+  ]
+}
