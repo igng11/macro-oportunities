@@ -33,7 +33,21 @@ Protocolo piloto v0.1, sujeto a revisión antes de consultar resultados. La prue
 
 Verificar si se puede reconstruir la señal con información disponible antes de entrar. Una base publicada con retraso permite estudiar el evento, pero exige otra fuente puntual para operar. Registrar proveedor, versión, fecha de descarga, hora efectiva de disponibilidad y licencia. No publicar datos brutos sin verificar permisos.
 
+## Resultados actuales
+
+- **M01** — la continuación simplificada del EUR/USD después del FOMC fue negativa en desarrollo. Ver [M01.md](M01.md).
+- **M04-A y M04-B** — las reglas semanales de oro basadas en tasas reales y dólar no mostraron ventaja. La reserva desde marzo de 2022 permanece cerrada. Ver [M04.md](M04.md).
+
+## Ejecutar la aplicación
+
+```sh
+npm install
+npm run dev
+```
+
+La compilación de producción usa `npm run build` y publica `dist`. Netlify lee esta configuración desde `netlify.toml`.
+
 ## Próximas investigaciones
 
-- **Oro** — comprobar si las variaciones de tasas reales y del dólar anticipan el retorno posterior de XAU/USD una vez excluido el movimiento simultáneo.
+- **M01-C** — reproducir con mayor fidelidad la sorpresa sobre la trayectoria esperada de tasas de la Fed.
 - **Curso y bibliografía** — extraer una regla por ficha con fuente, información disponible al decidir, entrada, invalidación y salida. Mantener audios, libros y transcripciones fuera del repositorio.

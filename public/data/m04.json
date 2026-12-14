@@ -1,0 +1,53 @@
+{
+  "id": "M04",
+  "title": "Oro, tasas reales y dólar",
+  "status": "inconcluso_en_desarrollo",
+  "updated": "2026-12-14",
+  "sample": {
+    "priceStart": "2013-01-01",
+    "priceEnd": "2026-02-05",
+    "reserveStart": "2022-03-11",
+    "realYieldDecisions": 457,
+    "combinedDecisions": 265,
+    "reservedDecisions": 196
+  },
+  "models": [
+    {
+      "id": "M04-A",
+      "name": "Dirección de tasas reales",
+      "description": "Compra oro cuando el rendimiento real a 10 años cae durante cinco observaciones y vende cuando sube.",
+      "horizons": [
+        { "sessions": 1, "n": 456, "meanBp": -1.91, "medianBp": 3.52, "winRate": 51.54, "ciLow": -10.11, "ciHigh": 6.26, "withoutBest": -2.62, "alwaysLong": -1.95, "goldMomentum": -1.44 },
+        { "sessions": 3, "n": 456, "meanBp": -2.25, "medianBp": 1.35, "winRate": 51.10, "ciLow": -16.49, "ciHigh": 12.43, "withoutBest": -3.85, "alwaysLong": -3.53, "goldMomentum": 3.13 },
+        { "sessions": 5, "n": 455, "meanBp": -1.30, "medianBp": 5.47, "winRate": 51.21, "ciLow": -20.65, "ciHigh": 18.27, "withoutBest": -2.94, "alwaysLong": 4.88, "goldMomentum": 0.85 },
+        { "sessions": 10, "n": 454, "meanBp": -8.95, "medianBp": -8.24, "winRate": 49.34, "ciLow": -35.98, "ciHigh": 17.54, "withoutBest": -11.09, "alwaysLong": 10.66, "goldMomentum": 4.74 },
+        { "sessions": 20, "n": 452, "meanBp": 18.04, "medianBp": 27.14, "winRate": 52.88, "ciLow": -18.18, "ciHigh": 54.82, "withoutBest": 15.31, "alwaysLong": 20.73, "goldMomentum": -18.37 }
+      ]
+    },
+    {
+      "id": "M04-B",
+      "name": "Tasas reales y dólar alineados",
+      "description": "Opera solo cuando el rendimiento real y el índice amplio del dólar se mueven en la misma dirección.",
+      "horizons": [
+        { "sessions": 1, "n": 265, "meanBp": -2.93, "medianBp": -0.13, "winRate": 49.81, "ciLow": -13.83, "ciHigh": 7.77, "withoutBest": -3.78, "alwaysLong": 5.76, "goldMomentum": 10.14 },
+        { "sessions": 3, "n": 265, "meanBp": -12.11, "medianBp": 2.25, "winRate": 50.19, "ciLow": -34.81, "ciHigh": 9.14, "withoutBest": -13.93, "alwaysLong": 12.13, "goldMomentum": -0.32 },
+        { "sessions": 5, "n": 265, "meanBp": -11.24, "medianBp": -4.35, "winRate": 48.30, "ciLow": -38.48, "ciHigh": 15.18, "withoutBest": -13.51, "alwaysLong": 14.73, "goldMomentum": -3.03 },
+        { "sessions": 10, "n": 265, "meanBp": -10.38, "medianBp": -8.66, "winRate": 47.92, "ciLow": -45.55, "ciHigh": 24.90, "withoutBest": -13.78, "alwaysLong": 34.07, "goldMomentum": 11.89 },
+        { "sessions": 20, "n": 264, "meanBp": 2.84, "medianBp": 6.05, "winRate": 50.76, "ciLow": -46.26, "ciHigh": 51.18, "withoutBest": -1.96, "alwaysLong": 20.54, "goldMomentum": -8.94 }
+      ]
+    }
+  ],
+  "limitations": [
+    "El precio proviene de una serie pública de XAU/USD y debe contrastarse con el feed del broker antes de cualquier uso operativo.",
+    "Los resultados son brutos y excluyen spread, financiación, comisiones y deslizamiento.",
+    "Los resultados de 10 y 20 sesiones se superponen entre decisiones semanales.",
+    "El índice amplio del dólar se publica los lunes a las 16:15 de Nueva York. M04-B retrasa la entrada hasta el siguiente cierre diario disponible.",
+    "Se probaron varios horizontes. Ninguno puede seleccionarse después de observar el resultado y tratarse como confirmatorio."
+  ],
+  "sources": [
+    { "label": "XAU/USD diario · dominio público", "url": "https://github.com/tohaitrieu/market-history/blob/master/data/commodities/GOLD/GOLD-D1.csv" },
+    { "label": "Tasa real a 10 años · FRED", "url": "https://fred.stlouisfed.org/series/DFII10" },
+    { "label": "Índice amplio del dólar · FRED", "url": "https://fred.stlouisfed.org/series/DTWEXBGS" },
+    { "label": "Informe y reproducción", "url": "https://github.com/igng11/macro-oportunities/blob/main/M04.md" }
+  ]
+}
